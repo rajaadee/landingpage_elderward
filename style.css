@@ -718,3 +718,11 @@ html.opening-lock{overflow:hidden}
   .nav-links .nav-more-panel>a.active{color:var(--teal);border-bottom-color:var(--rule);
     border-left-color:var(--teal);background:var(--mint-soft)}
 }
+
+/* Soft cross-page transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-out .32s ease both}
+::view-transition-new(root){animation:page-in .42s cubic-bezier(.22,.8,.32,1) both}
+@keyframes page-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes page-in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
