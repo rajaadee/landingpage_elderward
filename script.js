@@ -29,3 +29,28 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+// Real-time total APK downloads from GitHub Releases (all releases, .apk assets).
+(function () {
+  var els = document.querySelectorAll("[data-download-count]");
+  if (!els.length || !window.fetch) return;
+  fetch("https://api.github.com/repos/rajaadee/Elderward-Releases/releases?per_page=100", {
+    headers: { "Accept": "application/vnd.github+json" }
+  })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (releases) {
+      var total = 0;
+      (releases || []).forEach(function (rel) {
+        (rel.assets || []).forEach(function (a) {
+          if (/\.apk$/i.test(a.name || "")) total += a.download_count || 0;
+        });
+      });
+      var fmt = new Intl.NumberFormat(document.documentElement.lang === "id" ? "id-ID" : "en-US");
+      els.forEach(function (el) {
+        el.textContent = fmt.format(total);
+        var box = el.closest(".download-count");
+        if (box) box.hidden = false;
+      });
+    })
+    .catch(function () { /* keep counter hidden if GitHub is unreachable */ });
+})();
