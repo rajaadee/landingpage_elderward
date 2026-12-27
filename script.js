@@ -39,6 +39,7 @@
 (function () {
   var els = document.querySelectorAll("[data-install-count]");
   if (!els.length || !window.fetch) return;
+  function loadCount() {
   fetch("https://firestore.googleapis.com/v1/projects/elderward-b9a40/databases/(default)/documents/publicStats/installs")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (doc) {
@@ -53,6 +54,9 @@
       });
     })
     .catch(function () { /* counter not live yet: keep the number hidden */ });
+  }
+  loadCount();
+  setInterval(loadCount, 15000);
 })();
 
 // Hamburger menu + sidebar drawer (tablet/phone).
