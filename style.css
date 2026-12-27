@@ -506,7 +506,7 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
   .download-stat .download-stat-btn{margin-left:0;width:100%}
 }
 
-/* Homepage cover parallax: the big hero photo (with its text and buttons)
+/* Cover parallax on every page hero: the big hero photo (with its text and buttons)
    stays pinned and sinks/dims while the white content below rises over
    it and covers it. --hero-stick-top is refined by JS to the exact hero
    height so the hero's bottom (text + buttons) is always fully seen
@@ -517,7 +517,11 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 .home-cover{position:relative;z-index:2;background:var(--paper);
   box-shadow:0 -28px 56px rgba(0,51,43,.22)}
 .footer{position:relative;z-index:2}
-html.js-parallax .hero-cover .hero-inner{will-change:transform,opacity}
+.page-hero.hero-cover{top:calc(100svh - 520px)}
+@media (max-width:900px){.page-hero.hero-cover{top:calc(100svh - 440px)}}
+@media (max-width:560px){.page-hero.hero-cover{top:calc(100svh - 400px)}}
+html.js-parallax .hero-cover .hero-inner,
+html.js-parallax .hero-cover .page-hero-inner{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){
   .hero-cover{position:relative;top:auto}
   .home-cover{box-shadow:none}

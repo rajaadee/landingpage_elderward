@@ -137,8 +137,8 @@
   }, 900);
 })();
 
-// Parallax: story photos drift a little slower than the scroll. On the
-// homepage the big hero is pinned (position:sticky in CSS) and sinks and
+// Parallax: story photos drift a little slower than the scroll. On
+// every page the hero is pinned (position:sticky in CSS) and sinks and
 // dims — photo, text, and buttons together — while the white content
 // below rises over it and covers it. Disabled for reduced-motion;
 // transform/opacity only, updated in requestAnimationFrame.
@@ -148,7 +148,7 @@
   var photos = document.querySelectorAll(".news-photo img");
   var coverHero = document.querySelector(".hero-cover");
   var cover = document.querySelector(".home-cover");
-  if (!heroes.length && !photos.length) return;
+  if (!heroes.length && !photos.length && !coverHero) return;
   document.documentElement.classList.add("js-parallax");
   // Pin the hero so its bottom (text + buttons) aligns with the bottom of
   // the screen before sticking: fully seen first, then covered.
@@ -164,6 +164,18 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight;
+    // Plain heroes (no photo) still sink: fade/slide their text as the
+    // white content rises over them.
+    if (coverHero && cover && !coverHero.querySelector(".hero-img")) {
+      var coverTop0 = cover.getBoundingClientRect().top;
+      var progress0 = Math.min(1, Math.max(0, (vh - coverTop0) / (vh * 0.85)));
+      var inner0 = coverHero.querySelector(".hero-inner,.page-hero-inner");
+      if (inner0) {
+        inner0.style.transform =
+          "translateY(" + (progress0 * 72) + "px) scale(" + (1 - progress0 * 0.03) + ")";
+        inner0.style.opacity = String(1 - progress0 * 0.5);
+      }
+    }
     heroes.forEach(function (img) {
       var hero = img.parentElement;
       var r = hero.getBoundingClientRect();
@@ -176,7 +188,7 @@
         img.style.transform =
           "scale(" + (1.12 + progress * 0.05) + ") translateY(" + (progress * 90) + "px)";
         img.style.filter = "saturate(.9) contrast(1.02) brightness(" + (1 - progress * 0.3) + ")";
-        var inner = hero.querySelector(".hero-inner");
+        var inner = hero.querySelector(".hero-inner,.page-hero-inner");
         if (inner) {
           inner.style.transform =
             "translateY(" + (progress * 72) + "px) scale(" + (1 - progress * 0.03) + ")";
