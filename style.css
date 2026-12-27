@@ -238,3 +238,9 @@ a{color:inherit;text-decoration:none}
   .main-nav a.btn-download{padding:8px 11px}
 }
 
+
+/* Download buttons: header nav, mid-page CTA, footer */
+.cta-actions{justify-content:center;margin-top:0}
+.footer-download{padding-top:8px;padding-bottom:36px}
+.footer-download .btn{min-height:48px}
+@media (max-width:560px){.footer-download .btn{width:100%}}
