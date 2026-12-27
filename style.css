@@ -476,3 +476,16 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
   .nav-toggle-icon{width:21px}
   .main-nav a.btn-download{font-size:11px;padding:8px 10px}
 }
+
+/* Scroll reveal + gentle parallax (editorial, progressive enhancement).
+   Elements are fully visible by default; the hidden starting state only
+   exists when JS adds .js-reveal after confirming IntersectionObserver
+   support and no reduced-motion preference, so content can never end up
+   stuck invisible like the earlier scroll-animation bug. */
+html.js-reveal .reveal{opacity:0;transform:translateY(22px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.22,.61,.36,1)}
+html.js-reveal .reveal.is-visible{opacity:1;transform:none}
+html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  html.js-reveal .reveal{opacity:1;transform:none;transition:none}
+}

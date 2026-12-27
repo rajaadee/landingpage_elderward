@@ -97,3 +97,77 @@
     }
   });
 })();
+
+// Scroll reveal: text and cards rise gently into view while scrolling.
+// Progressive enhancement only — without JS, without IntersectionObserver,
+// or with prefers-reduced-motion, everything simply stays visible.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var targets = document.querySelectorAll(
+    ".lead-text,.section-head,.news-card,.feature-row,.detail-row," +
+    ".steps li,.quote-inner,.cta-inner,.faq-item,.feature-group,.download-stat"
+  );
+  if (!targets.length) return;
+  document.documentElement.classList.add("js-reveal");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  targets.forEach(function (el, i) {
+    el.classList.add("reveal");
+    // Gentle stagger for siblings, capped so nothing feels delayed.
+    var siblings = el.parentElement ? el.parentElement.children.length : 1;
+    if (siblings > 1) {
+      var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+      el.style.transitionDelay = Math.min(idx, 4) * 70 + "ms";
+    }
+    io.observe(el);
+  });
+  // Failsafe: anything already on screen must be visible, no exceptions.
+  setTimeout(function () {
+    targets.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
+    });
+  }, 900);
+})();
+
+// Gentle parallax on hero and story photos: the image drifts a little
+// slower than the scroll. Disabled for reduced-motion; transform-only,
+// updated in requestAnimationFrame, and only for photos on screen.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var heroes = document.querySelectorAll(".hero-img");
+  var photos = document.querySelectorAll(".news-photo img");
+  if (!heroes.length && !photos.length) return;
+  document.documentElement.classList.add("js-parallax");
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    heroes.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var progress = Math.min(1, Math.max(0, -r.top / Math.max(r.height, 1)));
+      img.style.transform = "scale(1.12) translateY(" + (progress * 44) + "px)";
+    });
+    photos.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var progress = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5-ish
+      var shift = Math.max(-14, Math.min(14, progress * -22));
+      img.style.transform = "scale(1.08) translateY(" + shift + "px)";
+    });
+  }
+  function request() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+  update();
+})();
