@@ -507,7 +507,7 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 }
 
 /* Cover parallax on every page hero: the big hero photo (with its text and buttons)
-   stays pinned and sinks/dims while the white content below rises over
+   stays pinned and sinks while the white content below rises over
    it and covers it. --hero-stick-top is refined by JS to the exact hero
    height so the hero's bottom (text + buttons) is always fully seen
    before the cover starts; the values below are the no-JS fallback. */
@@ -520,8 +520,14 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 .page-hero.hero-cover{top:calc(100svh - 520px)}
 @media (max-width:900px){.page-hero.hero-cover{top:calc(100svh - 440px)}}
 @media (max-width:560px){.page-hero.hero-cover{top:calc(100svh - 400px)}}
+/* Explicit layering inside the hero: photo at the back, the dark shade
+   above the photo only, and the text/buttons above the shade — so the
+   shade can never sit on top of (and darken) the hero text. */
+.hero-cover .hero-img{z-index:0}
+.hero-cover .hero-shade{z-index:1}
+.hero-cover .hero-inner,.hero-cover .page-hero-inner{position:relative;z-index:2}
 html.js-parallax .hero-cover .hero-inner,
-html.js-parallax .hero-cover .page-hero-inner{will-change:transform,opacity}
+html.js-parallax .hero-cover .page-hero-inner{will-change:transform}
 @media (prefers-reduced-motion:reduce){
   .hero-cover{position:relative;top:auto}
   .home-cover{box-shadow:none}

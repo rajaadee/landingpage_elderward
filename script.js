@@ -138,10 +138,11 @@
 })();
 
 // Parallax: story photos drift a little slower than the scroll. On
-// every page the hero is pinned (position:sticky in CSS) and sinks and
-// dims — photo, text, and buttons together — while the white content
+// every page the hero is pinned (position:sticky in CSS) and
+// sinks — photo, text, and buttons together, text staying fully
+// opaque and readable — while the white content
 // below rises over it and covers it. Disabled for reduced-motion;
-// transform/opacity only, updated in requestAnimationFrame.
+// transform/filter only, updated in requestAnimationFrame.
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var heroes = document.querySelectorAll(".hero-img");
@@ -164,7 +165,7 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight;
-    // Plain heroes (no photo) still sink: fade/slide their text as the
+    // Plain heroes (no photo) still sink: slide their text as the
     // white content rises over them.
     if (coverHero && cover && !coverHero.querySelector(".hero-img")) {
       var coverTop0 = cover.getBoundingClientRect().top;
@@ -173,7 +174,6 @@
       if (inner0) {
         inner0.style.transform =
           "translateY(" + (progress0 * 72) + "px) scale(" + (1 - progress0 * 0.03) + ")";
-        inner0.style.opacity = String(1 - progress0 * 0.5);
       }
     }
     heroes.forEach(function (img) {
@@ -187,12 +187,11 @@
         var progress = Math.min(1, Math.max(0, (vh - coverTop) / (vh * 0.85)));
         img.style.transform =
           "scale(" + (1.12 + progress * 0.05) + ") translateY(" + (progress * 90) + "px)";
-        img.style.filter = "saturate(.9) contrast(1.02) brightness(" + (1 - progress * 0.3) + ")";
+        img.style.filter = "saturate(.9) contrast(1.02) brightness(" + (1 - progress * 0.08) + ")";
         var inner = hero.querySelector(".hero-inner,.page-hero-inner");
         if (inner) {
           inner.style.transform =
             "translateY(" + (progress * 72) + "px) scale(" + (1 - progress * 0.03) + ")";
-          inner.style.opacity = String(1 - progress * 0.5);
         }
         return;
       }
