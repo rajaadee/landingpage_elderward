@@ -523,8 +523,12 @@ html.js-parallax .hero-cover .hero-inner{will-change:transform,opacity}
   .home-cover{box-shadow:none}
 }
 
-/* Footer download button: full column width, icon + text centred. */
-.footer-brand .footer-download-btn{text-align:center}
-.footer-brand .footer-download-btn .btn{display:flex;width:100%;align-items:center;
-  justify-content:center;text-align:center}
-.footer-brand .footer-download-btn .btn span{text-align:center}
+/* Footer download button: same width as the Elderward logo lockup above
+   it (script.js measures the logo and sets the exact width; the value
+   here is the no-JS approximation), icon + text left-aligned. */
+.footer-brand .wordmark-footer{width:fit-content;max-width:100%}
+.footer-brand .footer-download-btn{text-align:left}
+.footer-brand .footer-download-btn .btn{display:flex;width:min(100%,272px);
+  max-width:100%;align-items:center;justify-content:flex-start;
+  text-align:left;padding:14px 18px}
+.footer-brand .footer-download-btn .btn span{text-align:left}

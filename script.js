@@ -202,3 +202,20 @@
   window.addEventListener("resize", function () { setStickTop(); request(); });
   update();
 })();
+
+// Footer download button: match the width of the Elderward logo lockup
+// above it, so the footer column reads as one tidy left-aligned block.
+(function () {
+  var logo = document.querySelector(".footer-brand .wordmark-footer");
+  var btn = document.querySelector(".footer-brand .footer-download-btn .btn");
+  var brand = document.querySelector(".footer-brand");
+  if (!logo || !btn || !brand) return;
+  function sync() {
+    var w = Math.min(logo.offsetWidth, brand.clientWidth);
+    if (w > 0) btn.style.width = w + "px";
+  }
+  sync();
+  window.addEventListener("load", sync);
+  window.addEventListener("resize", sync);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+})();
