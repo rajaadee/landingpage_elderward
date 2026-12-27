@@ -522,3 +522,9 @@ html.js-parallax .hero-cover .hero-inner{will-change:transform,opacity}
   .hero-cover{position:relative;top:auto}
   .home-cover{box-shadow:none}
 }
+
+/* Footer download button: full column width, icon + text centred. */
+.footer-brand .footer-download-btn{text-align:center}
+.footer-brand .footer-download-btn .btn{display:flex;width:100%;align-items:center;
+  justify-content:center;text-align:center}
+.footer-brand .footer-download-btn .btn span{text-align:center}
