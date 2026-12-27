@@ -704,7 +704,12 @@ html.opening-lock{overflow:hidden}
 .main-nav .nav-more-panel a:hover{background:var(--mint-soft);border-bottom-color:var(--rule)}
 .main-nav .nav-more-panel a.active{background:var(--mint-soft)}
 @media (max-width:900px){
+  /* No "More/Lainnya" in the mobile sidebar: every menu is listed flat.
+     Reset the desktop panel's hidden state too, otherwise its links
+     inherit opacity:0/visibility:hidden and vanish from the drawer. */
   .nav-more,.nav-more-panel{display:contents}
+  .nav-more-panel{position:static;opacity:1;visibility:visible;transform:none;
+    transition:none;box-shadow:none;border:0;padding:0;min-width:0}
   .nav-more-btn{display:none}
   .nav-links .nav-more-panel>a{display:block;font-family:var(--serif);font-weight:600;font-size:26px;
     line-height:1.2;letter-spacing:-.01em;text-transform:none;white-space:normal;color:var(--green-950);
