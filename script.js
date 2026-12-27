@@ -30,14 +30,26 @@
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-// Real-time total APK downloads from GitHub Releases (all releases, .apk assets).
+// Real-time total APK downloads: sums download_count of every .apk asset
+// across ALL releases in rajaadee/Elderward-Releases (every API page).
+// Honest limit: APK assets that CI has already replaced no longer exist on
+// GitHub, so their past downloads are not counted by GitHub anymore.
 (function () {
   var els = document.querySelectorAll("[data-download-count]");
   if (!els.length || !window.fetch) return;
-  fetch("https://api.github.com/repos/rajaadee/Elderward-Releases/releases?per_page=100", {
-    headers: { "Accept": "application/vnd.github+json" }
-  })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  function fetchAllReleases(page, acc) {
+    return fetch("https://api.github.com/repos/rajaadee/Elderward-Releases/releases?per_page=100&page=" + page, {
+      headers: { "Accept": "application/vnd.github+json" }
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (releases) {
+        acc = acc.concat(releases || []);
+        return (releases && releases.length === 100)
+          ? fetchAllReleases(page + 1, acc)
+          : acc;
+      });
+  }
+  fetchAllReleases(1, [])
     .then(function (releases) {
       var total = 0;
       (releases || []).forEach(function (rel) {
