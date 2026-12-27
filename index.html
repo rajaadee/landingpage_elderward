@@ -7,74 +7,169 @@
 <meta name="description" content="Elderward helps parents protect their children in the digital world. Ditemani, bukan diawasi diam-diam.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#"><img src="assets/logo.png" alt="Elderward logo"><span>Elderward</span></a>
-  <nav>
-    <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a class="btn btn-small" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">@elderward_</a>
+
+<div class="utility-bar">
+  <div class="wrap utility-inner">
+    <span>For parents protecting their children</span>
+    <nav aria-label="Utility">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="#" aria-label="Elderward home">
+      <img src="assets/logo.png" alt="">
+      <span class="wordmark-text">Elderward</span>
+    </a>
+    <p class="masthead-tag">FAMILY&nbsp;PROTECT</p>
+  </div>
+  <nav class="main-nav" aria-label="Main">
+    <div class="wrap main-nav-inner">
+      <a href="#features">Protection</a>
+      <a href="#stories">Stories</a>
+      <a href="#how">How It Works</a>
+      <a href="#principles">Our Principles</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Follow @elderward_</a>
+    </div>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-text">
-    <p class="kicker">FAMILY PROTECT</p>
-    <h1>Accompanied,<br>Not Secretly Watched</h1>
-    <p class="sub">Ditemani, bukan diawasi diam-diam. Elderward membantu orang tua melindungi anak di dunia digital.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Follow on Instagram</a>
-      <span class="coming">Coming Soon</span>
+<main>
+  <section class="hero">
+    <img class="hero-img" src="assets/hero.jpg" alt="Indonesian parents embracing their child">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <p class="kicker kicker-light">Coming Soon</p>
+      <h1>Accompanied,<br>Not Secretly Watched</h1>
+      <p class="hero-sub">Ditemani, bukan diawasi diam-diam. Elderward membantu orang tua melindungi anak di dunia digital — dengan kehadiran, bukan pengawasan diam-diam.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#features">Explore Elderward</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
     </div>
+  </section>
+
+  <section class="lead wrap">
+    <p class="lead-text">Kids online, parents still present. <span>Anak online, orang tua tetap mendampingi — pesan dan aktivitas penting tercatat, sehingga orang tua dapat bertindak lebih cepat saat anak membutuhkan.</span></p>
+  </section>
+
+  <section id="stories" class="section wrap">
+    <div class="section-head">
+      <h2>Latest from Elderward</h2>
+      <a class="section-link" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">All stories &rarr;</a>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <a class="news-photo" href="#features"><img src="assets/keluarga.jpg" alt="Family gathered around a phone"></a>
+        <p class="kicker">Protection</p>
+        <h3><a href="#features">Protection for Your Child, Peace of Mind for You</a></h3>
+        <p>Pesan dan aktivitas penting anak tercatat, orang tua bisa bertindak lebih cepat.</p>
+      </article>
+      <article class="news-card">
+        <a class="news-photo" href="#features"><img src="assets/sekolah.jpg" alt="Child on the way to school"></a>
+        <p class="kicker">Location</p>
+        <h3><a href="#features">Know Your Child Arrived Safely</a></h3>
+        <p>Lokasi anak dan tempat rumah atau sekolah terpantau saat dibutuhkan.</p>
+      </article>
+      <article class="news-card">
+        <a class="news-photo" href="#features"><img src="assets/buku.jpg" alt="Parent and child reading together"></a>
+        <p class="kicker">Wellbeing</p>
+        <h3><a href="#features">Balanced Screen Time, More Family Time</a></h3>
+        <p>Lihat waktu layar anak dan atur batasnya dengan lembut.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="section section-tinted">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Features</h2>
+        <span class="section-note">Fitur perlindungan keluarga</span>
+      </div>
+      <div class="feature-index">
+        <a class="feature-row" href="#how"><span class="feature-no">01</span><span class="feature-name">Check-ins</span><span class="feature-id">Cek kabar berkala dari anak</span><span class="feature-arrow">&rarr;</span></a>
+        <a class="feature-row" href="#how"><span class="feature-no">02</span><span class="feature-name">Site Blocking</span><span class="feature-id">Blokir situs berbahaya di HP anak</span><span class="feature-arrow">&rarr;</span></a>
+        <a class="feature-row" href="#how"><span class="feature-no">03</span><span class="feature-name">Anti-Bullying</span><span class="feature-id">Kenali tanda perundungan lebih awal</span><span class="feature-arrow">&rarr;</span></a>
+        <a class="feature-row" href="#how"><span class="feature-no">04</span><span class="feature-name">Safe Word</span><span class="feature-id">Kata aman, tanda ia butuh ditemani</span><span class="feature-arrow">&rarr;</span></a>
+        <a class="feature-row" href="#how"><span class="feature-no">05</span><span class="feature-name">Protection Schedule</span><span class="feature-id">Jadwal perlindungan sesuai hari dan jam</span><span class="feature-arrow">&rarr;</span></a>
+        <a class="feature-row" href="#how"><span class="feature-no">06</span><span class="feature-name">Help Button</span><span class="feature-id">Satu tombol, orang tua tahu lebih cepat</span><span class="feature-arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="principles" class="quote-band">
+    <div class="wrap quote-inner">
+      <img src="assets/logo.png" alt="">
+      <blockquote>&ldquo;Growing up safe in a digital world begins with a parent who is present.&rdquo;</blockquote>
+      <p>Tumbuh aman di dunia digital dimulai dari orang tua yang hadir mendampingi.</p>
+    </div>
+  </section>
+
+  <section id="how" class="section wrap">
+    <div class="section-head">
+      <h2>How Elderward Works</h2>
+      <span class="section-note">Cara Elderward berjalan</span>
+    </div>
+    <ol class="steps">
+      <li><span class="step-no">1</span><h3>Parent creates a family code</h3><p>Orang tua membuat kode keluarga dan QR.</p></li>
+      <li><span class="step-no">2</span><h3>Child scans and connects</h3><p>Anak memindai QR, lalu terhubung.</p></li>
+      <li><span class="step-no">3</span><h3>Important activity is recorded</h3><p>Pesan, situs, dan aktivitas penting tercatat terenkripsi.</p></li>
+      <li><span class="step-no">4</span><h3>Parents act sooner</h3><p>Orang tua menerima tanda dan bisa bertindak lebih cepat.</p></li>
+    </ol>
+  </section>
+
+  <section id="about" class="cta">
+    <div class="wrap cta-inner">
+      <p class="kicker kicker-light">Coming Soon</p>
+      <h2>Be there, wherever<br>your child goes online.</h2>
+      <p>Ikuti perjalanan Elderward dan jadilah yang pertama tahu saat aplikasi ini diluncurkan.</p>
+      <a class="btn btn-light" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Follow @elderward_ on Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="wordmark wordmark-footer" href="#"><img src="assets/logo.png" alt=""><span class="wordmark-text">Elderward</span></a>
+      <p>For parents protecting their children.<br>Untuk orang tua melindungi anak.</p>
+    </div>
+    <nav aria-label="Explore">
+      <h4>Explore</h4>
+      <a href="#features">Features</a>
+      <a href="#stories">Stories</a>
+      <a href="#how">How It Works</a>
+      <a href="#principles">Our Principles</a>
+    </nav>
+    <nav aria-label="Protection">
+      <h4>Protection</h4>
+      <a href="#features">Check-ins</a>
+      <a href="#features">Site Blocking</a>
+      <a href="#features">Anti-Bullying</a>
+      <a href="#features">Safe Word</a>
+    </nav>
+    <nav aria-label="Connect">
+      <h4>Connect</h4>
+      <a href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#about">Coming Soon</a>
+      <a href="#how">For Parents</a>
+      <a href="#how">For Children</a>
+    </nav>
   </div>
-  <div class="hero-photo"><img src="assets/hero.jpg" alt="Indonesian parents embracing their child"></div>
-</section>
-
-<section id="features" class="features">
-  <h2>Kids Online, Parents Still Present</h2>
-  <p class="sub center">Anak online, orang tua tetap mendampingi.</p>
-  <div class="grid">
-    <article class="card"><img src="assets/keluarga.jpg" alt="Family with a phone">
-      <h3>Protection for Your Child, Peace of Mind for You</h3>
-      <p>Pesan dan aktivitas penting anak tercatat, orang tua bisa bertindak lebih cepat.</p></article>
-    <article class="card"><img src="assets/sekolah.jpg" alt="Child going to school">
-      <h3>Know Your Child Arrived Safely</h3>
-      <p>Lokasi anak dan tempat rumah atau sekolah terpantau saat dibutuhkan.</p></article>
-    <article class="card"><img src="assets/buku.jpg" alt="Parent and child reading">
-      <h3>Balanced Screen Time, More Family Time</h3>
-      <p>Lihat waktu layar anak dan atur batasnya dengan lembut.</p></article>
+  <div class="wrap footer-base">
+    <span>&copy; <span id="year">2026</span> Elderward</span>
+    <span>PT. Solusinyaweb Digital Indonesia</span>
   </div>
-  <ul class="chips">
-    <li>Check-ins · Cek kabar</li><li>Site blocking · Blokir situs</li>
-    <li>Anti-bullying</li><li>Safe word · Kata aman</li>
-    <li>Protection schedule · Jadwal perlindungan</li><li>Help button · Minta bantuan</li>
-  </ul>
-</section>
-
-<section id="how" class="how">
-  <h2>How Elderward Works</h2>
-  <p class="sub center">Cara Elderward berjalan.</p>
-  <ol class="steps">
-    <li><strong>Parent creates a family code</strong><span>Orang tua membuat kode keluarga dan QR.</span></li>
-    <li><strong>Child scans and connects</strong><span>Anak memindai QR, lalu terhubung.</span></li>
-    <li><strong>Important activity is recorded</strong><span>Pesan, situs, dan aktivitas penting tercatat terenkripsi.</span></li>
-    <li><strong>Parents act sooner</strong><span>Orang tua menerima tanda dan bisa bertindak lebih cepat.</span></li>
-  </ol>
-</section>
-
-<section class="cta">
-  <img src="assets/logo.png" alt="Elderward logo">
-  <h2>Growing Up Safe in a Digital World</h2>
-  <p class="sub">Tumbuh aman di dunia digital. Coming Soon.</p>
-  <a class="btn btn-light" href="https://www.instagram.com/elderward_/" target="_blank" rel="noopener">Follow @elderward_ on Instagram</a>
-</section>
-
-<footer>
-  <p>Elderward · For parents protecting their children · Untuk orang tua melindungi anak</p>
-  <p>PT. Solusinyaweb Digital Indonesia</p>
 </footer>
 <script src="script.js"></script>
 </body>
