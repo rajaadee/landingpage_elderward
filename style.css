@@ -489,3 +489,9 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 @media (prefers-reduced-motion:reduce){
   html.js-reveal .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* Footer order: tagline, download button, then installed-device total. */
+.footer-brand .footer-download-btn{margin-top:20px}
+.footer-brand .footer-download-btn .btn{min-height:48px}
+.footer-brand .download-count{margin-top:16px}
+@media (max-width:560px){.footer-brand .footer-download-btn .btn{width:100%}}
