@@ -255,3 +255,17 @@
     }
   });
 })();
+
+// Soft fade-out before following an internal page link.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    e.preventDefault();
+    document.body.classList.add("page-leaving");
+    setTimeout(function () { location.href = url.href; }, 280);
+  });
+})();
