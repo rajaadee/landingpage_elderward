@@ -557,3 +557,49 @@ html.js-parallax .hero-cover .page-hero-inner{will-change:transform}
   max-width:100%;align-items:center;justify-content:flex-start;
   text-align:left;padding:14px 18px}
 .footer-brand .footer-download-btn .btn span{text-align:left}
+
+/* Mobile polish: balanced hero text, no visible scrollbar, drawer
+   brand lockup, tidy small-screen footer. */
+@media (max-width:900px){
+  /* Scrolling still works; the scrollbar itself is not shown. */
+  html,body{scrollbar-width:none;-ms-overflow-style:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar,
+  .nav-links::-webkit-scrollbar{width:0;height:0;display:none}
+  .nav-links{scrollbar-width:none}
+  /* Hero text uses the full width with equal left/right room, so it
+     no longer sits far from the right edge. */
+  .hero-cover .hero-inner,.hero-cover .page-hero-inner{
+    padding-left:24px;padding-right:24px}
+  .hero h1,.page-hero h1,.hero-sub,.page-hero-sub{max-width:100%}
+  /* Drawer head: logo beside the name, Family Protect beneath it. */
+  .nav-drawer-brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .nav-drawer-brand img{width:44px;height:44px;object-fit:contain;flex:none;
+    background:#fff;border-radius:50%;padding:3px}
+  .nav-drawer-brand-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .nav-drawer-name{font-family:var(--serif);font-weight:600;font-size:28px;
+    line-height:1;letter-spacing:-.02em}
+  .nav-drawer-tag{font-family:var(--sans);font-size:10px;font-weight:500;
+    letter-spacing:.34em;text-transform:uppercase;color:#8fd8c8;white-space:nowrap}
+}
+@media (max-width:560px){
+  .hero-cover .hero-inner,.hero-cover .page-hero-inner{
+    padding-left:20px;padding-right:20px}
+}
+/* Footer on small screens: brand full width on top, link columns in a
+   tidy two-column grid below, base line stacked. */
+@media (max-width:700px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:38px 28px;
+    padding-top:54px;padding-bottom:42px}
+  .footer-brand{grid-column:1/-1}
+  .wordmark-footer img{width:46px;height:46px}
+  .wordmark-footer .wordmark-text{font-size:36px}
+  .footer-brand p{max-width:none}
+  .footer nav h4{margin-bottom:12px}
+  .footer nav a{padding:8px 0}
+  .footer-base{flex-direction:column;align-items:flex-start;gap:6px;
+    padding-top:20px;padding-bottom:24px}
+}
+@media (max-width:420px){
+  .footer-grid{gap:32px 20px;padding-top:48px;padding-bottom:38px}
+  .wordmark-footer .wordmark-text{font-size:32px}
+}
