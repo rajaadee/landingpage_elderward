@@ -137,24 +137,55 @@
   }, 900);
 })();
 
-// Gentle parallax on hero and story photos: the image drifts a little
-// slower than the scroll. Disabled for reduced-motion; transform-only,
-// updated in requestAnimationFrame, and only for photos on screen.
+// Parallax: story photos drift a little slower than the scroll. On the
+// homepage the big hero is pinned (position:sticky in CSS) and sinks and
+// dims — photo, text, and buttons together — while the white content
+// below rises over it and covers it. Disabled for reduced-motion;
+// transform/opacity only, updated in requestAnimationFrame.
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var heroes = document.querySelectorAll(".hero-img");
   var photos = document.querySelectorAll(".news-photo img");
+  var coverHero = document.querySelector(".hero-cover");
+  var cover = document.querySelector(".home-cover");
   if (!heroes.length && !photos.length) return;
   document.documentElement.classList.add("js-parallax");
+  // Pin the hero so its bottom (text + buttons) aligns with the bottom of
+  // the screen before sticking: fully seen first, then covered.
+  function setStickTop() {
+    if (!coverHero) return;
+    var top = Math.min(0, window.innerHeight - coverHero.offsetHeight);
+    coverHero.style.top = top + "px";
+  }
+  setStickTop();
+  window.addEventListener("load", setStickTop);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setStickTop);
   var ticking = false;
   function update() {
     ticking = false;
     var vh = window.innerHeight;
     heroes.forEach(function (img) {
-      var r = img.parentElement.getBoundingClientRect();
+      var hero = img.parentElement;
+      var r = hero.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
-      var progress = Math.min(1, Math.max(0, -r.top / Math.max(r.height, 1)));
-      img.style.transform = "scale(1.12) translateY(" + (progress * 44) + "px)";
+      if (coverHero && hero === coverHero && cover) {
+        // 0 when the white content just reaches the screen bottom,
+        // 1 once it has risen over most of the hero.
+        var coverTop = cover.getBoundingClientRect().top;
+        var progress = Math.min(1, Math.max(0, (vh - coverTop) / (vh * 0.85)));
+        img.style.transform =
+          "scale(" + (1.12 + progress * 0.05) + ") translateY(" + (progress * 90) + "px)";
+        img.style.filter = "saturate(.9) contrast(1.02) brightness(" + (1 - progress * 0.3) + ")";
+        var inner = hero.querySelector(".hero-inner");
+        if (inner) {
+          inner.style.transform =
+            "translateY(" + (progress * 72) + "px) scale(" + (1 - progress * 0.03) + ")";
+          inner.style.opacity = String(1 - progress * 0.5);
+        }
+        return;
+      }
+      var p = Math.min(1, Math.max(0, -r.top / Math.max(r.height, 1)));
+      img.style.transform = "scale(1.12) translateY(" + (p * 44) + "px)";
     });
     photos.forEach(function (img) {
       var r = img.parentElement.getBoundingClientRect();
@@ -168,6 +199,6 @@
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }
   window.addEventListener("scroll", request, { passive: true });
-  window.addEventListener("resize", request);
+  window.addEventListener("resize", function () { setStickTop(); request(); });
   update();
 })();
