@@ -528,6 +528,21 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 .hero-cover .hero-inner,.hero-cover .page-hero-inner{position:relative;z-index:2}
 html.js-parallax .hero-cover .hero-inner,
 html.js-parallax .hero-cover .page-hero-inner{will-change:transform}
+/* Breathing room: hero text sits higher, well clear of the bottom edge
+   and of the white content rising over it. */
+.hero-cover .hero-inner{padding-bottom:144px}
+.hero-cover .page-hero-inner{padding-bottom:124px}
+.page-hero-plain.hero-cover .page-hero-inner{padding-bottom:112px}
+@media (max-width:900px){
+  .hero-cover .hero-inner{padding-bottom:112px}
+  .hero-cover .page-hero-inner{padding-bottom:100px}
+  .page-hero-plain.hero-cover .page-hero-inner{padding-bottom:92px}
+}
+@media (max-width:560px){
+  .hero-cover .hero-inner{padding-bottom:96px}
+  .hero-cover .page-hero-inner{padding-bottom:88px}
+  .page-hero-plain.hero-cover .page-hero-inner{padding-bottom:84px}
+}
 @media (prefers-reduced-motion:reduce){
   .hero-cover{position:relative;top:auto}
   .home-cover{box-shadow:none}

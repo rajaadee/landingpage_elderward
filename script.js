@@ -173,7 +173,7 @@
       var inner0 = coverHero.querySelector(".hero-inner,.page-hero-inner");
       if (inner0) {
         inner0.style.transform =
-          "translateY(" + (progress0 * 72) + "px) scale(" + (1 - progress0 * 0.03) + ")";
+          "translateY(" + (progress0 * 36) + "px) scale(" + (1 - progress0 * 0.03) + ")";
       }
     }
     heroes.forEach(function (img) {
@@ -191,7 +191,7 @@
         var inner = hero.querySelector(".hero-inner,.page-hero-inner");
         if (inner) {
           inner.style.transform =
-            "translateY(" + (progress * 72) + "px) scale(" + (1 - progress * 0.03) + ")";
+            "translateY(" + (progress * 36) + "px) scale(" + (1 - progress * 0.03) + ")";
         }
         return;
       }
