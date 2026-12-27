@@ -54,3 +54,46 @@
     })
     .catch(function () { /* keep counter hidden if GitHub is unreachable */ });
 })();
+
+// Hamburger menu + sidebar drawer (tablet/phone).
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var drawer = document.getElementById("primary-menu");
+  var overlay = document.querySelector(".nav-overlay");
+  var closeBtn = document.querySelector(".nav-close");
+  if (!toggle || !drawer) return;
+  var idn = document.documentElement.lang === "id";
+
+  function setOpen(open) {
+    document.body.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open
+      ? (idn ? "Tutup menu" : "Close menu")
+      : (idn ? "Buka menu" : "Open menu"));
+    if (overlay) overlay.hidden = !open;
+    if (open && closeBtn) closeBtn.focus();
+    if (!open) toggle.focus();
+  }
+  function isOpen() { return document.body.classList.contains("nav-open"); }
+
+  toggle.addEventListener("click", function () { setOpen(!isOpen()); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
+  if (overlay) overlay.addEventListener("click", function () { setOpen(false); });
+  drawer.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      document.body.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (overlay) overlay.hidden = true;
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen()) setOpen(false);
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 900 && isOpen()) {
+      document.body.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (overlay) overlay.hidden = true;
+    }
+  });
+})();
