@@ -649,7 +649,7 @@ html.js-parallax .hero-cover .page-hero-inner{will-change:transform}
   .hero-plate-meta{font-size:10px;letter-spacing:.2em;padding-top:16px}
 }
 
-/* Opening: a brief white welcome on first opening the site (once per
+/* Opening: a brief white Elderward opening on first opening the site (once per
    session, click to skip, never shown for reduced-motion). Logo and
    name rise gently over a soft mint glow, then the white curtain
    lifts to reveal the page. */
@@ -662,25 +662,19 @@ html.opening-lock{overflow:hidden}
 .opening-inner{text-align:center;padding:24px}
 .opening-logo{width:112px;height:112px;object-fit:contain;margin:0 auto;
   opacity:0;animation:opening-rise .8s cubic-bezier(.22,.8,.32,1) .05s forwards}
-.opening-welcome{margin-top:26px;font-size:12px;font-weight:500;
-  letter-spacing:.34em;text-transform:uppercase;color:var(--teal);
-  opacity:0;animation:opening-rise .7s ease .35s forwards}
-.opening-name{font-family:var(--serif);font-weight:700;line-height:1.05;
+.opening-name{margin-top:24px;font-family:var(--serif);font-weight:700;line-height:1.05;
   font-size:clamp(44px,8vw,72px);color:var(--green-900);
-  opacity:0;animation:opening-rise .7s ease .5s forwards}
+  opacity:0;animation:opening-rise .7s ease .35s forwards}
 .opening-rule{display:block;width:0;height:2px;margin:22px auto 18px;
   background:linear-gradient(90deg,transparent,var(--teal),transparent);
-  animation:opening-rule .8s ease .75s forwards}
+  animation:opening-rule .8s ease .6s forwards}
 .opening-tag{font-size:11px;font-weight:500;letter-spacing:.48em;
   text-indent:.48em;color:var(--teal);
-  opacity:0;animation:opening-rise .7s ease .9s forwards}
-.opening-sub{margin-top:14px;font-size:14px;color:var(--muted);
-  opacity:0;animation:opening-rise .7s ease 1.05s forwards}
+  opacity:0;animation:opening-rise .7s ease .75s forwards}
 @keyframes opening-rise{from{opacity:0;transform:translateY(16px) scale(.985)}
   to{opacity:1;transform:none}}
 @keyframes opening-rule{to{width:180px}}
 @media (max-width:560px){
   .opening-logo{width:88px;height:88px}
-  .opening-welcome{letter-spacing:.26em}
-}
+  }
 @media (prefers-reduced-motion:reduce){.opening{display:none}}
