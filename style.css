@@ -152,3 +152,57 @@ a{color:inherit;text-decoration:none}
 .feature-group li{padding:6px 0;border-bottom:1px solid var(--rule);color:#37423d;font-size:15px}
 @media (max-width:900px){.feature-groups{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.feature-groups{grid-template-columns:1fr}}
+
+/* Download button with GitHub logo (all pages, in main nav) */
+.main-nav a.btn-download{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--green-900);color:#fff;padding:10px 18px;border-bottom:none;border-radius:2px;letter-spacing:.1em}
+.main-nav a.btn-download:hover{background:var(--teal);color:#fff;border-bottom-color:transparent}
+.btn-download svg,.btn-download-lg svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn-download-lg{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn-download-lg svg{width:20px;height:20px}
+
+/* Responsive: laptop / small desktop */
+@media (max-width:1100px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .feature-groups{grid-template-columns:repeat(2,1fr)}
+  .main-nav-inner{gap:26px}
+}
+/* Responsive: tablet portrait */
+@media (max-width:900px){
+  .main-nav a.btn-download{margin-left:8px}
+  .news-grid.two-col{grid-template-columns:1fr}
+}
+/* Responsive: large phone / small tablet */
+@media (max-width:700px){
+  .news-grid{grid-template-columns:1fr}
+  .detail-row{grid-template-columns:38px 1fr;gap:12px}
+  .feature-no{font-size:17px}
+  .hero{min-height:440px}
+  .page-hero{min-height:300px}
+}
+/* Responsive: small phone */
+@media (max-width:420px){
+  .wordmark-text{font-size:29px}
+  .wordmark img{width:42px;height:42px}
+  .hero h1{font-size:34px}
+  .page-hero h1{font-size:32px}
+  .hero-sub,.page-hero-sub{font-size:15px}
+  .utility-bar nav a[href="cara-kerja.html"]{display:none}
+  .main-nav-inner{gap:20px}
+  .main-nav a{font-size:12px;padding:12px 0}
+  .main-nav a.btn-download{padding:9px 13px}
+  .btn{padding:13px 20px}
+  .section-head h2{font-size:26px}
+  .quote-inner{padding-top:52px;padding-bottom:52px}
+}
+/* Responsive: landscape phones (short screens) */
+@media (max-height:480px) and (orientation:landscape){
+  .hero,.page-hero{min-height:0}
+  .hero-inner{padding-top:48px;padding-bottom:40px}
+  .page-hero-inner{padding-top:40px;padding-bottom:36px}
+}
+/* Large desktop: keep line lengths comfortable */
+@media (min-width:1600px){
+  .wrap{max-width:1320px}
+}
