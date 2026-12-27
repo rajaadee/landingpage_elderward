@@ -495,3 +495,13 @@ html.js-parallax .hero-img,html.js-parallax .news-photo img{will-change:transfor
 .footer-brand .footer-download-btn .btn{min-height:48px}
 .footer-brand .download-count{margin-top:16px}
 @media (max-width:560px){.footer-brand .footer-download-btn .btn{width:100%}}
+
+/* Download page: button at the right of the installed-devices text,
+   in the same band. The number itself stays hidden until the public
+   aggregate counter is live, so no made-up figure is ever shown. */
+.download-stat .download-stat-btn{margin-left:auto;min-height:52px}
+.download-stat [data-install-count]{display:none}
+.download-stat.count-live [data-install-count]{display:block}
+@media (max-width:700px){
+  .download-stat .download-stat-btn{margin-left:0;width:100%}
+}

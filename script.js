@@ -49,7 +49,7 @@
       els.forEach(function (el) {
         el.textContent = fmt.format(total);
         var box = el.closest(".download-count");
-        if (box) box.hidden = false;
+        if (box) { box.hidden = false; box.classList.add("count-live"); }
       });
     })
     .catch(function () { /* counter not live yet: keep the number hidden */ });
