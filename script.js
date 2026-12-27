@@ -30,33 +30,21 @@
   if (year) year.textContent = new Date().getFullYear();
 })();
 
-// Real-time total APK downloads: sums download_count of every .apk asset
-// across ALL releases in rajaadee/Elderward-Releases (every API page).
-// Honest limit: APK assets that CI has already replaced no longer exist on
-// GitHub, so their past downloads are not counted by GitHub anymore.
+// Total devices that have installed Elderward, from a public aggregate
+// counter document in Firestore (publicStats/installs, a single number).
+// No family data is read and no credential is used: the document is
+// publicly readable by design, everything else stays behind the family
+// rules. Until that counter exists, the number stays hidden rather than
+// showing a made-up figure.
 (function () {
-  var els = document.querySelectorAll("[data-download-count]");
+  var els = document.querySelectorAll("[data-install-count]");
   if (!els.length || !window.fetch) return;
-  function fetchAllReleases(page, acc) {
-    return fetch("https://api.github.com/repos/rajaadee/Elderward-Releases/releases?per_page=100&page=" + page, {
-      headers: { "Accept": "application/vnd.github+json" }
-    })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (releases) {
-        acc = acc.concat(releases || []);
-        return (releases && releases.length === 100)
-          ? fetchAllReleases(page + 1, acc)
-          : acc;
-      });
-  }
-  fetchAllReleases(1, [])
-    .then(function (releases) {
-      var total = 0;
-      (releases || []).forEach(function (rel) {
-        (rel.assets || []).forEach(function (a) {
-          if (/\.apk$/i.test(a.name || "")) total += a.download_count || 0;
-        });
-      });
+  fetch("https://firestore.googleapis.com/v1/projects/elderward-b9a40/databases/(default)/documents/publicStats/installs")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (doc) {
+      var raw = doc && doc.fields && doc.fields.count;
+      var total = raw ? parseInt(raw.integerValue || raw.doubleValue, 10) : NaN;
+      if (!isFinite(total) || total < 0) return;
       var fmt = new Intl.NumberFormat(document.documentElement.lang === "id" ? "id-ID" : "en-US");
       els.forEach(function (el) {
         el.textContent = fmt.format(total);
@@ -64,7 +52,7 @@
         if (box) box.hidden = false;
       });
     })
-    .catch(function () { /* keep counter hidden if GitHub is unreachable */ });
+    .catch(function () { /* counter not live yet: keep the number hidden */ });
 })();
 
 // Hamburger menu + sidebar drawer (tablet/phone).
