@@ -729,3 +729,5 @@ html.opening-lock{overflow:hidden}
 body{animation:page-in .45s cubic-bezier(.22,.8,.32,1) both}
 body.page-leaving{opacity:0;transform:translateY(-8px);transition:opacity .28s ease,transform .28s ease}
 @media (prefers-reduced-motion:reduce){body{animation:none}body.page-leaving{transition:none}}
+.cta .btn-outline{background:transparent;color:var(--green-900);border-color:var(--green-900)}
+.cta .btn-outline:hover{background:var(--green-900);color:#fff}
